@@ -1,0 +1,24 @@
+<svg width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Action Badge: Forbidden -->
+  <g transform="translate(8, 8)">
+    
+<path d="M9.5 0C4.25329 0 0 4.25329 0 9.5C0 14.7467 4.25329 19 9.5 19C14.7467 19 19 14.7467 19 9.5C18.9945 4.25558 14.7444 0.00551174 9.5 0ZM6.11 4C7.12418 3.35605 8.29869 3.00959 9.5 3C13.0876 3.00551 15.9945 5.91243 16 9.5C15.9904 10.7013 15.6439 11.8758 15 12.89L6.11 4ZM9.5 16C5.91243 15.9945 3.00551 13.0876 3 9.5C3.00396 8.28848 3.35065 7.10281 4 6.08L12.94 15.02C11.9172 15.6694 10.7315 16.016 9.52 16.02L9.5 16Z" fill="white"/>
+<path d="M0.5 9.5C0.5 14.47 4.53 18.5 9.5 18.5C14.47 18.5 18.5 14.47 18.5 9.5C18.5 4.529 14.47 0.5 9.5 0.5C4.53 0.5 0.5 4.529 0.5 9.5ZM5.326 3.89C6.493 3.021 7.934 2.5 9.5 2.5C13.366 2.5 16.5 5.634 16.5 9.5C16.5 11.067 15.98 12.508 15.11 13.674L5.326 3.89ZM2.5 9.5C2.5 7.922 3.029 6.471 3.909 5.301L13.699 15.091C12.528 15.972 11.077 16.5 9.5 16.5C5.634 16.5 2.5 13.366 2.5 9.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_3_3302)"/>
+<defs>
+<linearGradient id="paint0_linear_3_3302" x1="9.5" y1="0.5" x2="9.5" y2="18.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F1F1F1"/>
+<stop offset="1" stop-color="#D6D6D6"/>
+</linearGradient>
+</defs>
+
+
+  </g>
+  <!-- Foreground Pointer Arrow -->
+  <g>
+    
+<path d="M0 16V0L11.6 11.6081H4.55353L4.40242 11.732L0 16Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+<path d="M1 2.29999V13.5L3.969 10.6309L4.129 10.4918L9.165 10.5L1 2.29999Z" fill-rule="evenodd" clip-rule="evenodd" fill="#202125"/>
+
+
+  </g>
+</svg>

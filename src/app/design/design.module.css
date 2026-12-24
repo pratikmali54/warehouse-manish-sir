@@ -1,0 +1,4307 @@
+﻿/* Apple Human Interface Guidelines (HIG) Official Design System */
+/* Reference: iOS and iPadOS 17 / 18 Design Resources & Live Activities */
+/* Typography: Primary = Montserrat | Secondary = Poppins */
+/* Brand Color: #29367D (Deep Navy) | Dark Tint: #3E51A4 */
+/* Fluid Micro-interactions | Zero Geometry Shifting | Native Keyframe Animations */
+
+.page {
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--system-secondary-bg);
+  color: var(--label);
+  font-family: var(--font-secondary);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* =========================================================================
+   FLOATING INTERACTIVE APPLE NOTIFICATION BANNER (Live Activities Style)
+   ========================================================================= */
+@keyframes bannerSpringDown {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -24px) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, 2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes bannerSpringUp {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -20px) scale(0.96);
+  }
+}
+
+@keyframes timerDeplete {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdropFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Transparent click-to-dismiss layer - ZERO dark overlay */
+.snackbarBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: transparent !important;
+  cursor: var(--apple-cursor-default);
+}
+
+.pageContent {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  transition: filter 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Pure Optical Gaussian Blur - ZERO Dark Dimming Overlay (Apple HIG 5-10px depth blur) */
+.contentBlurred {
+  filter: blur(8px);
+  -webkit-filter: blur(8px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.floatingSnackbar {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 9999;
+  width: calc(100% - 32px);
+  max-width: 440px;
+  border-radius: 18px; /* Authentic iOS Dynamic Island / Live Activity continuous curve */
+  background: var(--card-bg);
+  border: none;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08);
+  user-select: none;
+  overflow: hidden;
+  padding: 12px 16px;
+  /* Luxurious, slow, continuous Apple fluid spring transitions - ZERO sudden jumps */
+  transition: max-width 560ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-radius 560ms cubic-bezier(0.16, 1, 0.3, 1),
+              padding 560ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 560ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 240ms ease;
+  cursor: var(--apple-cursor-pointer);
+}
+
+:root[data-theme="dark"] .floatingSnackbar {
+  background: #1C1C1E;
+  border: none;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.65), 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.floatingSnackbar:not(.floatingSnackbarExpanded):hover {
+  transform: translate(-50%, 0) scale(1.012);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.22), 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.floatingSnackbarExpanded {
+  max-width: 580px;
+  border-radius: 26px;
+  padding: 20px 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.32), 0 6px 22px rgba(0, 0, 0, 0.14);
+}
+
+:root[data-theme="dark"] .floatingSnackbarExpanded {
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.78), 0 6px 26px rgba(0, 0, 0, 0.52);
+}
+
+.floatingToast {
+  width: fit-content;
+  min-width: 300px;
+  max-width: min(520px, calc(100% - 32px));
+  cursor: var(--apple-cursor-default);
+}
+
+.floatingToast .snackbarMessage {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.floatingToast:not(.floatingSnackbarExpanded):hover {
+  transform: translate(-50%, 0);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme="dark"] .floatingToast:not(.floatingSnackbarExpanded):hover {
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.65), 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.snackbarEntering {
+  animation: bannerSpringDown 450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.snackbarExiting {
+  animation: bannerSpringUp 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+/* =========================================================================
+   UNIFIED PERSISTENT HEADER ROW (Never unmounts or jumps)
+   ========================================================================= */
+.snackbarHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.snackbarLeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.snackbarIconBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  /* Smooth scale from 34px compact to 40px expanded */
+  transition: width 520ms cubic-bezier(0.16, 1, 0.3, 1),
+              height 520ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-radius 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.snackbarIconBadgeExpanded {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+
+.snackbarSuccess .snackbarIconBadge {
+  background-color: rgba(52, 199, 89, 0.14);
+  color: var(--system-green);
+}
+
+.snackbarAlert .snackbarIconBadge {
+  background-color: rgba(255, 59, 48, 0.14);
+  color: var(--system-red);
+}
+
+.snackbarInfo .snackbarIconBadge {
+  background-color: rgba(41, 54, 125, 0.12);
+  color: var(--system-blue);
+}
+
+:root[data-theme="dark"] .snackbarInfo .snackbarIconBadge {
+  background-color: rgba(62, 81, 164, 0.22);
+  color: #8EA1E8;
+}
+
+.snackbarTitleCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.snackbarTitleBadges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.snackbarTitle {
+  font-family: var(--font-primary);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--label);
+  letter-spacing: -0.01em;
+  transition: font-size 520ms cubic-bezier(0.16, 1, 0.3, 1),
+              letter-spacing 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.snackbarTitleExpanded {
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+
+/* Compact summary: soft cross-fade with ZERO sudden pop */
+.snackbarMessage {
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  color: var(--label-secondary);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+  max-height: 22px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1),
+              max-height 520ms cubic-bezier(0.16, 1, 0.3, 1),
+              margin-top 520ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.snackbarMessageHidden {
+  opacity: 0;
+  max-height: 0;
+  margin-top: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+
+/* Expanded metadata: soft slide down with status-colored wave dot prefix */
+.expandedTimestamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  color: var(--label-tertiary);
+  line-height: 1.2;
+  opacity: 0;
+  max-height: 0;
+  margin-top: 0;
+  transform: translateY(-4px);
+  overflow: hidden;
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+              max-height 520ms cubic-bezier(0.16, 1, 0.3, 1),
+              margin-top 520ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 450ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+}
+
+.expandedTimestampVisible {
+  opacity: 1;
+  max-height: 20px;
+  margin-top: 2px;
+  transform: translateY(0);
+}
+
+.liveActivityDotSvg {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.snackbarSuccess .liveActivityDotSvg {
+  color: var(--system-green);
+}
+
+.snackbarAlert .liveActivityDotSvg {
+  color: var(--system-red);
+}
+
+.snackbarInfo .liveActivityDotSvg {
+  color: var(--system-blue);
+}
+
+:root[data-theme="dark"] .snackbarInfo .liveActivityDotSvg {
+  color: #8EA1E8;
+}
+
+.liveActivityWave {
+  transform-box: view-box;
+  transform-origin: 8px 8px;
+  animation: liveWaveRipple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes liveWaveRipple {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  75%, 100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+/* =========================================================================
+   CONTROLS MORPHING (Expand / Collapse / Dismiss smoothly glide)
+   ========================================================================= */
+.snackbarControls {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.snackbarExpandBtn,
+.snackbarCollapseBtn,
+.snackbarDismissBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 6px;
+  border-radius: 50%;
+  color: var(--label-tertiary);
+  background-color: var(--system-secondary-bg);
+  cursor: var(--apple-cursor-pointer);
+  transition: color 180ms ease,
+              background-color 180ms ease,
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+              width 460ms cubic-bezier(0.16, 1, 0.3, 1),
+              margin 460ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  flex-shrink: 0;
+  backface-visibility: hidden;
+}
+
+.snackbarExpandBtn:hover,
+.snackbarCollapseBtn:hover,
+.snackbarDismissBtn:hover {
+  color: var(--label);
+  background-color: var(--system-tertiary-bg);
+  transform: scale(1.08);
+}
+
+.snackbarExpandBtn:active,
+.snackbarCollapseBtn:active,
+.snackbarDismissBtn:active {
+  transform: scale(0.92);
+  transition-duration: 120ms;
+}
+
+.controlHidden {
+  width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: scale(0.6) !important;
+}
+
+/* =========================================================================
+   CONTINUOUS EXPANDING DETAILS DRAWER (CSS Grid 0fr -> 1fr Animation)
+   Zero sudden height snap!
+   ========================================================================= */
+.snackbarDetailsDrawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  width: 100%;
+}
+
+.snackbarDetailsDrawerExpanded {
+  grid-template-rows: 1fr;
+}
+
+.snackbarDetailsContent {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 450ms cubic-bezier(0.16, 1, 0.3, 1) 100ms,
+              transform 540ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 14px;
+}
+
+.snackbarDetailsDrawerExpanded .snackbarDetailsContent {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.expandedMessageCard {
+  background: var(--input-bg);
+  border: 1px solid var(--separator-subtle);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.expandedFullMessage {
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  color: var(--label);
+  line-height: 1.55;
+  margin: 0;
+  word-break: break-word;
+}
+
+.expandedTelemetryCard {
+  background: var(--system-secondary-bg);
+  border: 1px solid var(--separator-subtle);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.telemetryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+}
+
+@media (max-width: 480px) {
+  .telemetryGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.telemetryCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.telemetryLabel {
+  font-family: var(--font-primary);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--label-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.telemetryValue {
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--label);
+  word-break: break-word;
+}
+
+.expandedActionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+  width: 100%;
+}
+
+.expandedActionsRow > .expandedSecondaryBtn {
+  margin-right: auto;
+}
+
+.expandedPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background-color: #29367D;
+  color: #FFFFFF;
+  font-family: var(--font-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 200ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+}
+
+:root[data-theme="dark"] .expandedPrimaryBtn {
+  background-color: #3E51A4;
+}
+
+.expandedPrimaryBtn:hover {
+  background-color: #1F2A63;
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 3px 10px rgba(41, 54, 125, 0.3);
+}
+
+:root[data-theme="dark"] .expandedPrimaryBtn:hover {
+  background-color: #4D64C8;
+  box-shadow: 0 3px 10px rgba(77, 100, 200, 0.3);
+}
+
+.expandedPrimaryBtn:active {
+  transform: translateY(0.5px) scale(0.97);
+  box-shadow: none;
+  transition-duration: 120ms;
+}
+
+.expandedSecondaryBtn,
+.expandedCollapseBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background-color: var(--system-secondary-bg);
+  border: 1px solid var(--separator-subtle);
+  color: var(--label);
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 200ms ease, 
+              border-color 200ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+}
+
+.expandedSecondaryBtn:hover,
+.expandedCollapseBtn:hover {
+  background-color: var(--system-tertiary-bg);
+  border-color: var(--card-border);
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.expandedSecondaryBtn:active,
+.expandedCollapseBtn:active {
+  transform: translateY(0.5px) scale(0.97);
+  box-shadow: none;
+  transition-duration: 120ms;
+}
+
+/* =========================================================================
+   AUTHENTIC SQUIRCLE PERIMETER CLOSING TIME ANIMATED BORDER
+   ========================================================================= */
+.snackbarContourSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 10;
+  overflow: visible;
+}
+
+.snackbarContourTrack {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.08);
+  stroke-width: 1.5;
+  transition: rx 560ms cubic-bezier(0.16, 1, 0.3, 1), ry 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="dark"] .snackbarContourTrack {
+  stroke: rgba(255, 255, 255, 0.12);
+}
+
+.snackbarContourProgress {
+  fill: none;
+  stroke: var(--system-blue);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 0;
+  animation: perimeterDeplete 6s linear forwards;
+}
+
+:root[data-theme="dark"] .snackbarContourProgress {
+  stroke: #3E51A4;
+}
+
+.snackbarAlert .snackbarContourProgress {
+  stroke: var(--system-red) !important;
+}
+
+:root[data-theme="dark"] .snackbarAlert .snackbarContourProgress {
+  stroke: #FF453A !important;
+}
+
+.snackbarSuccess .snackbarContourProgress {
+  stroke: var(--system-green) !important;
+}
+
+:root[data-theme="dark"] .snackbarSuccess .snackbarContourProgress {
+  stroke: #30D158 !important;
+}
+
+.snackbarInfo .snackbarContourProgress {
+  stroke: var(--system-blue) !important;
+}
+
+:root[data-theme="dark"] .snackbarInfo .snackbarContourProgress {
+  stroke: #3E51A4 !important;
+}
+
+@keyframes perimeterDeplete {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 100;
+  }
+}
+
+/* =========================================================================
+   APPLE GLOBAL NAVIGATION HEADER
+   ========================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  height: 54px;
+  background-color: var(--system-bg);
+  border-bottom: 1px solid var(--separator-subtle);
+  display: flex;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.headerContent {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  height: 26px;
+  width: 26px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #FFFFFF;
+  padding: 2px;
+  border: 1px solid var(--separator-subtle);
+}
+
+.brandMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brandTitle {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--label);
+  letter-spacing: -0.01em;
+}
+
+.badge {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--system-blue);
+  background-color: rgba(41, 54, 125, 0.08);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+:root[data-theme="dark"] .badge {
+  background-color: rgba(62, 81, 164, 0.2);
+  color: #8EA1E8;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kitPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label-secondary);
+  background: var(--input-bg);
+  border: 1px solid var(--separator);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.themeToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--label-secondary);
+  background: var(--input-bg);
+  border: 1px solid var(--separator);
+  transition: color 200ms ease, 
+              background-color 200ms ease, 
+              border-color 200ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+}
+
+.themeToggle:hover {
+  color: var(--label);
+  border-color: var(--label-secondary);
+  background-color: var(--system-tertiary-bg);
+  transform: scale(1.06);
+}
+
+.themeToggle:active {
+  transform: scale(0.94);
+  transition-duration: 120ms;
+}
+
+/* Main Container */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+/* Section Intro */
+.introSection {
+  margin-bottom: 28px;
+}
+
+.introBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--system-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+:root[data-theme="dark"] .introBadge {
+  color: #8EA1E8;
+}
+
+.sectionHeading {
+  font-family: var(--font-primary);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--label);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.sectionSubtitle {
+  font-family: var(--font-secondary);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--label-secondary);
+  max-width: 760px;
+}
+
+/* Grid Layout */
+.inputsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Authentic Apple Inset Grouped Solid Card */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+}
+
+:root[data-theme="dark"] .card {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.cardFullWidth {
+  grid-column: 1 / -1;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--separator-subtle);
+}
+
+.cardStepBadge {
+  font-family: var(--font-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--system-blue);
+  background: rgba(41, 54, 125, 0.08);
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:root[data-theme="dark"] .cardStepBadge {
+  background: rgba(62, 81, 164, 0.2);
+  color: #8EA1E8;
+}
+
+.cardTitle {
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--label);
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
+}
+
+.cardDesc {
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  color: var(--label-secondary);
+  line-height: 1.4;
+}
+
+.fieldStack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fieldItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.inputLabel {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label);
+  letter-spacing: -0.01em;
+}
+
+.fieldHint {
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  color: var(--label-secondary);
+}
+
+/* =========================================================================
+   INPUT BOX & ANIMATED VALIDATION CAPSULE
+   ========================================================================= */
+.inputBox {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  background: var(--input-bg);
+  border: 1px solid var(--separator);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 150ms ease;
+  box-sizing: border-box;
+}
+
+:root[data-theme="dark"] .inputBox {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.inputBox:hover:not(:focus-within) {
+  border-color: var(--label-secondary);
+}
+
+.inputBox:focus-within {
+  border-color: var(--system-blue);
+  box-shadow: 0 0 0 3px rgba(41, 54, 125, 0.22);
+  outline: none;
+}
+
+:root[data-theme="dark"] .inputBox:focus-within {
+  border-color: #4F64BF;
+  box-shadow: 0 0 0 3px rgba(79, 100, 191, 0.35);
+}
+
+.leadingIcon {
+  color: var(--label-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 9px;
+  flex-shrink: 0;
+  transition: color 200ms ease;
+}
+
+.inputBox:focus-within .leadingIcon {
+  color: var(--system-blue);
+}
+
+:root[data-theme="dark"] .inputBox:focus-within .leadingIcon {
+  color: #8EA1E8;
+}
+
+.nativeInput {
+  flex: 1;
+  height: 100%;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--label);
+  caret-color: var(--system-blue);
+  border: none;
+  background: transparent;
+  outline: none;
+}
+
+:root[data-theme="dark"] .nativeInput {
+  caret-color: #8EA1E8;
+}
+
+.nativeInput:-webkit-autofill,
+.nativeInput:-webkit-autofill:hover,
+.nativeInput:-webkit-autofill:focus,
+.nativeInput:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--input-bg) inset !important;
+  box-shadow: 0 0 0 1000px var(--input-bg) inset !important;
+  -webkit-text-fill-color: var(--label) !important;
+  caret-color: var(--system-blue);
+  font-family: var(--font-primary) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+:root[data-theme="dark"] .nativeInput:-webkit-autofill,
+:root[data-theme="dark"] .nativeInput:-webkit-autofill:hover,
+:root[data-theme="dark"] .nativeInput:-webkit-autofill:focus,
+:root[data-theme="dark"] .nativeInput:-webkit-autofill:active {
+  caret-color: #8EA1E8;
+}
+
+.passwordVisualWrap {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.passwordFieldInput {
+  width: 100%;
+}
+
+.passwordHiddenInput {
+  color: transparent !important;
+  caret-color: transparent !important;
+}
+
+.passwordHiddenInput:-webkit-autofill,
+.passwordHiddenInput:-webkit-autofill:hover,
+.passwordHiddenInput:-webkit-autofill:focus,
+.passwordHiddenInput:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--input-bg) inset !important;
+  box-shadow: 0 0 0 1000px var(--input-bg) inset !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  caret-color: transparent !important;
+}
+
+.passwordHiddenInput::selection {
+  background: transparent;
+  color: transparent;
+}
+
+.passwordAsteriskOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.passwordAsteriskGlyph {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11px;
+  height: 16px;
+  color: var(--label);
+  flex-shrink: 0;
+}
+
+.passwordSelectionPill {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+  border-radius: 4px;
+  background: rgba(41, 54, 125, 0.16);
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root[data-theme="dark"] .passwordSelectionPill {
+  background: rgba(142, 161, 232, 0.25);
+}
+
+.passwordCustomCaret {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.5px;
+  height: 18px;
+  background: var(--system-blue);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 2;
+  animation: appleCaretBlink 1.05s steps(1, end) infinite;
+}
+
+:root[data-theme="dark"] .passwordCustomCaret {
+  background: #8EA1E8;
+}
+
+@keyframes appleCaretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.nativeInput::placeholder {
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  color: var(--label-tertiary);
+  font-weight: 400;
+}
+
+/* Clear Button Spring Pop */
+@keyframes springPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.clearBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--label-tertiary);
+  transition: color 180ms ease, 
+              background-color 180ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  flex-shrink: 0;
+  backface-visibility: hidden;
+  animation: springPop 180ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.clearBtn:hover {
+  color: var(--label);
+  background-color: var(--system-secondary-bg);
+  transform: scale(1.08);
+}
+
+.clearBtn:active {
+  transform: scale(0.92);
+  transition-duration: 120ms;
+}
+
+.eyeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--label-tertiary);
+  transition: color 180ms ease, 
+              background-color 180ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  flex-shrink: 0;
+  backface-visibility: hidden;
+}
+
+.eyeBtn:hover {
+  color: var(--label);
+  background-color: var(--system-secondary-bg);
+  transform: scale(1.08);
+}
+
+.eyeBtn:active {
+  transform: scale(0.92);
+  transition-duration: 120ms;
+}
+
+/* Animated Email Validation Capsule Morph */
+@keyframes badgePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.validationPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2.5px 8px;
+  border-radius: var(--radius-pill);
+  animation: badgePop 220ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  transition: color 250ms cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 250ms cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.capsuleIcon {
+  flex-shrink: 0;
+}
+
+.validPill {
+  color: var(--system-green);
+  background: rgba(52, 199, 89, 0.12);
+}
+
+.invalidPill {
+  color: var(--system-red);
+  background: rgba(255, 59, 48, 0.12);
+}
+
+.emptyPill {
+  color: var(--label-tertiary);
+  background: var(--system-secondary-bg);
+}
+
+.inputBox.inputValid {
+  border-color: rgba(52, 199, 89, 0.6);
+}
+
+.inputBox.inputValid:focus-within {
+  border-color: var(--system-green);
+  box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.22);
+}
+
+.inputBox.inputValid:focus-within .leadingIcon {
+  color: var(--system-green);
+}
+
+:root[data-theme="dark"] .inputBox.inputValid {
+  border-color: rgba(48, 209, 88, 0.55);
+}
+
+:root[data-theme="dark"] .inputBox.inputValid:focus-within {
+  border-color: var(--system-green);
+  box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.32);
+}
+
+:root[data-theme="dark"] .inputBox.inputValid:focus-within .leadingIcon {
+  color: var(--system-green);
+}
+
+.inputBox.inputInvalid {
+  border-color: rgba(255, 59, 48, 0.6);
+}
+
+.inputBox.inputInvalid:focus-within {
+  border-color: var(--system-red);
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.22);
+}
+
+.inputBox.inputInvalid:focus-within .leadingIcon {
+  color: var(--system-red);
+}
+
+:root[data-theme="dark"] .inputBox.inputInvalid {
+  border-color: rgba(255, 69, 58, 0.55);
+}
+
+:root[data-theme="dark"] .inputBox.inputInvalid:focus-within {
+  border-color: var(--system-red);
+  box-shadow: 0 0 0 3px rgba(255, 69, 58, 0.32);
+}
+
+:root[data-theme="dark"] .inputBox.inputInvalid:focus-within .leadingIcon {
+  color: var(--system-red);
+}
+
+/* Password Strength Bar */
+.strengthText {
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 250ms ease;
+}
+
+.strengthTrack {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.strengthSegment {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  transition: background-color 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================================================
+   OPTIONS DROPDOWN & MULTI-SELECT TOKEN FIELD WITH CLOSING ANIMATIONS
+   ========================================================================= */
+.dropdownAnchor {
+  position: relative;
+  width: 100%;
+}
+
+.pickerTrigger {
+  width: 100%;
+  height: 44px;
+  background: var(--input-bg);
+  border: 1px solid var(--separator);
+  border-radius: 10px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: var(--apple-cursor-pointer);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 150ms ease;
+  box-sizing: border-box;
+}
+
+:root[data-theme="dark"] .pickerTrigger {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.pickerTrigger:hover {
+  border-color: var(--label-secondary);
+}
+
+.pickerActive {
+  border-color: var(--system-blue);
+  box-shadow: 0 0 0 3px rgba(41, 54, 125, 0.22);
+  outline: none;
+}
+
+:root[data-theme="dark"] .pickerActive {
+  border-color: #4F64BF;
+  box-shadow: 0 0 0 3px rgba(79, 100, 191, 0.35);
+}
+
+.pickerSelectedText {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--label);
+}
+
+.pickerChevron {
+  color: var(--label-secondary);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms ease;
+  flex-shrink: 0;
+}
+
+.chevronRotated {
+  transform: rotate(180deg);
+  color: var(--system-blue);
+}
+
+/* Multi-Options Unified Apple Token Field (Symmetric Inset & Concentric Radii) */
+.multiPickerTrigger {
+  width: 100%;
+  min-height: 44px;
+  background: var(--input-bg);
+  border: 1px solid var(--separator);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: var(--apple-cursor-pointer);
+  gap: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 150ms ease;
+  box-sizing: border-box;
+}
+
+:root[data-theme="dark"] .multiPickerTrigger {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.multiPickerTrigger:hover {
+  border-color: var(--label-secondary);
+}
+
+.multiChipsInline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 6px;
+  flex: 1;
+  min-height: 26px;
+}
+
+.emptyPlaceholder {
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  color: var(--label-tertiary);
+}
+
+/* Tag Chips Enter & Exit Animations */
+@keyframes chipSpringIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes chipSpringOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    max-width: 180px;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.65);
+    max-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.chipEntering {
+  animation: chipSpringIn 220ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.chipExiting {
+  animation: chipSpringOut 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.appleTagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px; /* Exactly centered vertically inside 44px container: (44-26)/2 = 9px */
+  font-family: var(--font-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--system-blue);
+  background: rgba(41, 54, 125, 0.09);
+  padding: 0 8px; /* Symmetric horizontal padding */
+  border-radius: 6px; /* Concentric with 10px container */
+  transition: background-color 120ms ease, color 120ms ease;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+:root[data-theme="dark"] .appleTagChip {
+  background: rgba(62, 81, 164, 0.22);
+  color: #8EA1E8;
+}
+
+.chipRemoveBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  color: inherit;
+  opacity: 0.65;
+  transition: opacity 180ms ease, 
+              background-color 180ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+}
+
+.chipRemoveBtn:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.1);
+  transform: scale(1.15);
+}
+
+.chipRemoveBtn:active {
+  transform: scale(0.9);
+  transition-duration: 120ms;
+}
+
+:root[data-theme="dark"] .chipRemoveBtn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================================================
+   POPOVER OPENING AND CLOSING ANIMATIONS (Apple NSMenu Fluid Physics)
+   ========================================================================= */
+@keyframes applePopoverOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes applePopoverClose {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.97);
+  }
+}
+
+.popoverMenu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  background: var(--card-bg);
+  border: 1px solid var(--separator);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transform-origin: top center;
+}
+
+.popoverOpening {
+  animation: applePopoverOpen 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.popoverClosing {
+  animation: applePopoverClose 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .popoverMenu {
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.popoverSearchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--separator-subtle);
+  background: var(--system-secondary-bg);
+}
+
+.popoverSearchIcon {
+  color: var(--label-tertiary);
+  flex-shrink: 0;
+}
+
+.popoverSearchInput {
+  flex: 1;
+  font-family: var(--font-secondary);
+  font-size: 12.5px;
+  color: var(--label);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.popoverList {
+  max-height: 220px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.popoverItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: var(--apple-cursor-pointer);
+  transition: background-color 120ms ease;
+  text-align: left;
+}
+
+.popoverItem:hover {
+  background-color: var(--system-secondary-bg);
+}
+
+.popoverItemSelected {
+  background-color: rgba(41, 54, 125, 0.08);
+}
+
+:root[data-theme="dark"] .popoverItemSelected {
+  background-color: rgba(62, 81, 164, 0.2);
+}
+
+.popoverItemLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.popoverItemTitle {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label);
+}
+
+.popoverItemSub {
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  color: var(--label-secondary);
+}
+
+@keyframes checkmarkPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.checkIcon {
+  color: var(--system-blue);
+  flex-shrink: 0;
+  animation: checkmarkPop 180ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+:root[data-theme="dark"] .checkIcon {
+  color: #8EA1E8;
+}
+
+.popoverHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--separator-subtle);
+}
+
+.popoverSectionTitle {
+  font-family: var(--font-primary);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--label-secondary);
+}
+
+.popoverActionBtn {
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--system-blue);
+  cursor: var(--apple-cursor-pointer);
+  transition: opacity 120ms ease;
+}
+
+:root[data-theme="dark"] .popoverActionBtn {
+  color: #8EA1E8;
+}
+
+.popoverActionBtn:hover {
+  opacity: 0.7;
+}
+
+.tagCheckboxItem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.appleCheckbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid var(--separator);
+  background: var(--input-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  transition: background-color 140ms ease, border-color 140ms ease;
+  flex-shrink: 0;
+}
+
+.appleCheckboxChecked {
+  background-color: var(--system-blue);
+  border-color: var(--system-blue);
+}
+
+:root[data-theme="dark"] .appleCheckboxChecked {
+  background-color: #3E51A4;
+  border-color: #3E51A4;
+}
+
+/* =========================================================================
+   IMAGE SELECTOR & DRAG & DROP ANIMATIONS
+   ========================================================================= */
+/* Concentric Apple Image Selector Box (18px Outer, 12px Inner Squircle, Equal 16px Padding) */
+.imageSelectorBox {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--input-bg);
+  border: 1px solid var(--separator);
+  border-radius: 18px; /* Concentric with 12px inner avatar */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+:root[data-theme="dark"] .imageSelectorBox {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.avatarSquircleWrap {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 12px; /* Apple Concentric inner radius */
+  overflow: hidden;
+  background: var(--system-secondary-bg);
+  border: 1px solid var(--separator);
+  flex-shrink: 0;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--label-tertiary);
+}
+
+.avatarOverlayBtn {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+}
+
+.avatarSquircleWrap:hover .avatarOverlayBtn {
+  opacity: 1;
+}
+
+.hiddenFileInput {
+  display: none;
+}
+
+.imageMetaCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 72px; /* Perfectly matches avatar height 72px for equal top & bottom spacing */
+  flex: 1;
+}
+
+.imageMetaTextGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.imageMetaTitle {
+  font-family: var(--font-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--label);
+  line-height: 1.2;
+}
+
+.imageMetaDesc {
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  color: var(--label-secondary);
+  line-height: 1.35;
+}
+
+.imageBtnGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.imageBtnGroup .longPressBtnWrapper {
+  width: auto;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.actionBtnSmall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: var(--system-blue);
+  padding: 0 14px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  transition: background-color 200ms ease, 
+              opacity 200ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  box-shadow: none;
+  backface-visibility: hidden;
+}
+
+.actionBtnSmall:hover {
+  background-color: var(--system-blue-hover);
+  transform: translateY(-1px) scale(1.025);
+  box-shadow: 0 3px 8px rgba(41, 54, 125, 0.25);
+}
+
+.actionBtnSmall:active {
+  transform: translateY(0.5px) scale(0.975);
+  box-shadow: none;
+  transition-duration: 120ms;
+}
+
+.actionBtnDestructive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--system-red);
+  background: rgba(255, 59, 48, 0.08);
+  border: 1px solid rgba(255, 59, 48, 0.22);
+  padding: 0 14px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  transition: background-color 200ms ease, 
+              border-color 200ms ease,
+              opacity 200ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+}
+
+.actionBtnDestructive:hover {
+  background: rgba(255, 59, 48, 0.16);
+  border-color: rgba(255, 59, 48, 0.45);
+  transform: translateY(-1px) scale(1.025);
+}
+
+.actionBtnDestructive:active {
+  transform: translateY(0.5px) scale(0.975);
+  transition-duration: 120ms;
+}
+
+/* Drag & Drop Live Pulsing Border & Floating Icon Animation */
+@keyframes dropZonePulse {
+  0% {
+    box-shadow: inset 0 0 0 1px rgba(41, 54, 125, 0.15);
+  }
+  100% {
+    box-shadow: inset 0 0 0 2px rgba(41, 54, 125, 0.4);
+  }
+}
+
+@keyframes iconFloat {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+.dropZone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 16px;
+  border: 1.5px dashed var(--separator);
+  border-radius: 12px;
+  background: var(--input-bg);
+  cursor: var(--apple-cursor-pointer);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.dropZone:hover {
+  border-color: var(--label-secondary);
+  background-color: var(--system-secondary-bg);
+}
+
+.dropZoneActive {
+  border-color: var(--system-blue);
+  background-color: rgba(41, 54, 125, 0.05);
+  animation: dropZonePulse 1.3s ease-in-out infinite alternate;
+}
+
+:root[data-theme="dark"] .dropZoneActive {
+  background-color: rgba(62, 81, 164, 0.14);
+  border-color: #6A82E0;
+}
+
+.dropZoneIconWrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--system-secondary-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--system-blue);
+  flex-shrink: 0;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+:root[data-theme="dark"] .dropZoneIconWrap {
+  color: #8EA1E8;
+}
+
+.dropZoneActive .dropZoneIconWrap {
+  animation: iconFloat 0.7s ease-in-out infinite alternate;
+  background-color: var(--system-blue);
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .dropZoneActive .dropZoneIconWrap {
+  background-color: #4F64BF;
+  color: #FFFFFF;
+}
+
+.dropZoneTextCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropZoneTitle {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label);
+}
+
+.browseLink {
+  color: var(--system-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:root[data-theme="dark"] .browseLink {
+  color: #8EA1E8;
+}
+
+.dropZoneSubtitle {
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  color: var(--label-secondary);
+}
+
+/* Uploaded Files Enter & Exit Animations */
+@keyframes fileSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fileSlideOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+    max-height: 52px;
+    margin-bottom: 0;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(20px);
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    border-width: 0;
+  }
+}
+
+.uploadedFileList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--separator-subtle);
+  border-radius: 10px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.fileEntering {
+  animation: fileSlideIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fileExiting {
+  animation: fileSlideOut 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fileIconSquircle {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(41, 54, 125, 0.08);
+  color: var(--system-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:root[data-theme="dark"] .fileIconSquircle {
+  background: rgba(62, 81, 164, 0.2);
+  color: #8EA1E8;
+}
+
+.fileDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.fileName {
+  font-family: var(--font-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fileSize {
+  font-family: var(--font-secondary);
+  font-size: 10.5px;
+  color: var(--label-secondary);
+}
+
+.fileRemoveBtn {
+  color: var(--label-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: var(--apple-cursor-pointer);
+  transition: color 180ms ease, 
+              background-color 180ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  backface-visibility: hidden;
+}
+
+.fileRemoveBtn:hover {
+  color: var(--label);
+  background: var(--system-secondary-bg);
+  transform: scale(1.1);
+}
+
+.fileRemoveBtn:active {
+  transform: scale(0.9);
+  transition-duration: 120ms;
+}
+
+/* =========================================================================
+   TEXTAREA & RICH TEXT AREA WITH SLIDING GLIDER TAB
+   ========================================================================= */
+.charCountBadge {
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  color: var(--label-secondary);
+}
+
+.textareaWrapper {
+  background: var(--input-bg);
+  border: 1px solid var(--separator);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+:root[data-theme="dark"] .textareaWrapper {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.textareaWrapper:hover:not(:focus-within) {
+  border-color: var(--label-secondary);
+}
+
+.textareaWrapper:focus-within {
+  border-color: var(--system-blue);
+  box-shadow: 0 0 0 3px rgba(41, 54, 125, 0.22);
+  outline: none;
+}
+
+:root[data-theme="dark"] .textareaWrapper:focus-within {
+  border-color: #4F64BF;
+  box-shadow: 0 0 0 3px rgba(79, 100, 191, 0.35);
+}
+
+.nativeTextarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: var(--font-secondary);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--label);
+  border: none;
+  background: transparent;
+  outline: none;
+  resize: vertical;
+  min-height: 96px;
+}
+
+.textareaBottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-top: 1px solid var(--separator-subtle);
+}
+
+.textareaHint {
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  color: var(--label-tertiary);
+}
+
+.actionBtnSubtle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--label-secondary);
+  cursor: var(--apple-cursor-pointer);
+  transition: color 180ms ease, transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  backface-visibility: hidden;
+}
+
+.actionBtnSubtle:hover {
+  color: var(--label);
+  transform: scale(1.03);
+}
+
+.actionBtnSubtle:active {
+  transform: scale(0.97);
+  transition-duration: 120ms;
+}
+
+/* Authentic Apple Sliding Glider Segmented Control */
+.segmentedCtrl {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  width: auto;
+  max-width: 100%;
+  background: var(--system-tertiary-bg);
+  padding: 2.5px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmentedGlider {
+  position: absolute;
+  top: 2.5px;
+  bottom: 2.5px;
+  left: 2.5px;
+  width: calc(50% - 2.5px);
+  background: var(--card-bg);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.segmentBtn {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  padding: 5px 14px;
+  border-radius: 6px;
+  background: transparent;
+  white-space: nowrap;
+  transition: color 200ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  text-align: center;
+  backface-visibility: hidden;
+}
+
+.segmentBtn:hover {
+  transform: scale(1.02);
+}
+
+.segmentBtn:active {
+  transform: scale(0.98);
+  transition-duration: 120ms;
+}
+
+.segmentActiveText {
+  color: var(--label);
+  font-weight: 700;
+}
+
+/* Tab Content Crossfade */
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tabContentFade {
+  animation: tabFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  display: flex;
+  flex-direction: column;
+}
+
+.richEditorContainer {
+  background: var(--input-bg);
+  border: 1px solid var(--separator);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+:root[data-theme="dark"] .richEditorContainer {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.richEditorContainer:hover:not(:focus-within) {
+  border-color: var(--label-secondary);
+}
+
+.richEditorContainer:focus-within {
+  border-color: var(--system-blue);
+  box-shadow: 0 0 0 3px rgba(41, 54, 125, 0.22);
+  outline: none;
+}
+
+:root[data-theme="dark"] .richEditorContainer:focus-within {
+  border-color: #4F64BF;
+  box-shadow: 0 0 0 3px rgba(79, 100, 191, 0.35);
+}
+
+.richToolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--system-secondary-bg);
+  border-bottom: 1px solid var(--separator-subtle);
+  flex-wrap: wrap;
+}
+
+.toolbarGroup {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.toolBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  color: var(--label-secondary);
+  transition: color 180ms ease, 
+              background-color 180ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+}
+
+.toolBtn:hover {
+  color: var(--label);
+  background-color: var(--system-tertiary-bg);
+  transform: scale(1.08);
+}
+
+.toolBtn:active {
+  transform: scale(0.92);
+  transition-duration: 120ms;
+}
+
+.toolBtnText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  height: 26px;
+  border-radius: 5px;
+  font-family: var(--font-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--label-secondary);
+  transition: color 180ms ease, 
+              background-color 180ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+}
+
+.toolBtnText:hover {
+  color: var(--label);
+  background-color: var(--system-tertiary-bg);
+  transform: scale(1.08);
+}
+
+.toolBtnText:active {
+  transform: scale(0.92);
+  transition-duration: 120ms;
+}
+
+.toolbarDivider {
+  width: 1px;
+  height: 16px;
+  background: var(--separator);
+  margin: 0 3px;
+}
+
+.richTextarea {
+  width: 100%;
+  padding: 14px;
+  font-family: var(--font-secondary);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--label);
+  border: none;
+  background: transparent;
+  outline: none;
+  resize: vertical;
+  min-height: 160px;
+}
+
+.richPreviewContent {
+  padding: 14px;
+  min-height: 160px;
+  font-family: var(--font-secondary);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--label);
+}
+
+.richPreviewContent h1,
+.richPreviewContent h2,
+.richPreviewContent h3 {
+  font-family: var(--font-primary);
+  margin: 10px 0 4px;
+  color: var(--label);
+}
+
+.richPreviewContent blockquote {
+  border-left: 3px solid var(--system-blue);
+  padding-left: 10px;
+  margin: 8px 0;
+  color: var(--label-secondary);
+}
+
+.richPreviewContent code {
+  background: var(--system-secondary-bg);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.richPreviewContent li {
+  margin-left: 18px;
+}
+
+.richFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  border-top: 1px solid var(--separator-subtle);
+  background: var(--system-secondary-bg);
+}
+
+.richMetaText {
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  color: var(--label-secondary);
+}
+
+/* =========================================================================
+   SECTION 06: APPLE TOGGLES & SWITCHES (51Ã—31pt iOS Standard)
+   ========================================================================= */
+.settingsGroup {
+  background: var(--input-bg);
+  border: 1px solid var(--separator);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+:root[data-theme="dark"] .settingsGroup {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.settingsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  cursor: var(--apple-cursor-pointer);
+  transition: background-color 150ms ease;
+}
+
+.settingsRow:hover {
+  background-color: var(--system-secondary-bg);
+}
+
+.settingsLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settingsSquircleIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.iconNavy {
+  background-color: #29367D;
+}
+
+.iconGreen {
+  background-color: #34C759;
+}
+
+.iconRed {
+  background-color: #FF3B30;
+}
+
+.iconPurple {
+  background-color: #5856D6;
+}
+
+.settingsMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.settingsLabel {
+  font-family: var(--font-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--label);
+}
+
+.settingsSub {
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  color: var(--label-secondary);
+}
+
+.hairlineDivider {
+  height: 1px;
+  background-color: var(--separator-subtle);
+  margin-left: 56px; /* Authentic iOS Inset Hairline offset matching icon */
+}
+
+/* Authentic iOS 51Ã—31pt Switch Track */
+.appleSwitch {
+  position: relative;
+  width: 51px;
+  height: 31px;
+  border-radius: 9999px;
+  background-color: #E9E9EA;
+  border: none;
+  cursor: var(--apple-cursor-pointer);
+  padding: 2px;
+  transition: background-color 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+  outline: none;
+}
+
+:root[data-theme="dark"] .appleSwitch {
+  background-color: #39393D;
+}
+
+.appleSwitch.switchOn {
+  background-color: var(--system-blue);
+}
+
+:root[data-theme="dark"] .appleSwitch.switchOn {
+  background-color: #3E51A4;
+}
+
+/* 27Ã—27px Apple Physical Thumb */
+.switchThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 1px 1px rgba(0, 0, 0, 0.16);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), width 180ms ease;
+}
+
+.switchOn .switchThumb {
+  transform: translateX(20px);
+}
+
+/* iOS Physical Thumb Stretch on active press */
+.appleSwitch:active .switchThumb {
+  width: 31px;
+}
+
+.switchOn:active .switchThumb {
+  transform: translateX(16px);
+}
+
+/* =========================================================================
+   SECTION 07: APPLE HIG ACTION BUTTONS
+   ========================================================================= */
+.btnRowDual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.applePrimaryBtn {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background-color: var(--system-blue);
+  color: #FFFFFF;
+  font-family: var(--font-primary);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(41, 54, 125, 0.4);
+  outline: 1px solid transparent;
+  box-shadow: none;
+  transform: translateZ(0);
+  transition: background-color 220ms ease, 
+              border-color 220ms ease, 
+              color 220ms ease, 
+              opacity 220ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.applePrimaryBtn:hover {
+  background-color: var(--system-blue-hover);
+  border-color: rgba(41, 54, 125, 0.6);
+}
+
+.applePrimaryBtn:active {
+  transform: translateY(0.5px) scale(0.982);
+  box-shadow: none;
+  transition-duration: 120ms;
+}
+
+:root[data-theme="dark"] .applePrimaryBtn {
+  background-color: #3E51A4;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+:root[data-theme="dark"] .applePrimaryBtn:hover {
+  background-color: #4F64BF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.appleSecondaryBtn {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background-color: var(--input-bg);
+  border: 1px solid var(--separator);
+  outline: 1px solid transparent;
+  color: var(--label);
+  font-family: var(--font-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transform: translateZ(0);
+  transition: background-color 220ms ease, 
+              border-color 220ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.appleSecondaryBtn:hover {
+  background-color: var(--system-secondary-bg);
+  border-color: var(--label-secondary);
+}
+
+.appleSecondaryBtn:active {
+  transform: translateY(0.5px) scale(0.982);
+  box-shadow: none;
+  transition-duration: 120ms;
+}
+
+.appleTonalBtn {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background-color: rgba(41, 54, 125, 0.08);
+  border: 1px solid rgba(41, 54, 125, 0.16);
+  outline: 1px solid transparent;
+  color: var(--system-blue);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transform: translateZ(0);
+  transition: background-color 220ms ease, 
+              border-color 220ms ease,
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.appleTonalBtn:hover {
+  background-color: rgba(41, 54, 125, 0.14);
+  border-color: rgba(41, 54, 125, 0.32);
+}
+
+.appleTonalBtn:active {
+  transform: translateY(0.5px) scale(0.982);
+  box-shadow: none;
+  transition-duration: 120ms;
+}
+
+:root[data-theme="dark"] .appleTonalBtn {
+  background-color: rgba(62, 81, 164, 0.2);
+  border-color: rgba(142, 161, 232, 0.24);
+  color: #8EA1E8;
+}
+
+:root[data-theme="dark"] .appleTonalBtn:hover {
+  background-color: rgba(62, 81, 164, 0.28);
+  border-color: rgba(142, 161, 232, 0.4);
+}
+
+.appleDestructiveBtn {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background-color: rgba(255, 59, 48, 0.08);
+  border: 1px solid rgba(255, 59, 48, 0.22);
+  outline: 1px solid transparent;
+  color: var(--system-red);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transform: translateZ(0);
+  transition: background-color 220ms ease, 
+              border-color 220ms ease,
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.appleDestructiveBtn:hover {
+  background-color: rgba(255, 59, 48, 0.15);
+  border-color: rgba(255, 59, 48, 0.45);
+}
+
+.appleDestructiveBtn:active {
+  transform: translateY(0.5px) scale(0.982);
+  box-shadow: none;
+  transition-duration: 120ms;
+}
+
+/* Async Loading Button */
+.appleLoadingBtn {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--input-bg);
+  border: 1px solid var(--separator);
+  color: var(--label);
+  font-family: var(--font-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: background-color 220ms ease, 
+              border-color 220ms ease, 
+              color 220ms ease,
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+}
+
+.appleLoadingBtn:hover:not(:disabled) {
+  border-color: var(--label-secondary);
+  background-color: var(--system-secondary-bg);
+  transform: translateY(-1px) scale(1.012);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.appleLoadingBtn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.982);
+  box-shadow: none;
+  transition-duration: 120ms;
+}
+
+.appleLoadingBtn:disabled {
+  opacity: 0.85;
+}
+
+.appleLoadingBtn.btnLoadingState,
+.appleLoadingBtn[data-loading="true"],
+.appleLoadingBtn[aria-busy="true"] {
+  cursor: var(--apple-cursor-loading) !important;
+}
+
+.spinnerIcon {
+  animation: spin 1s linear infinite;
+  color: var(--system-blue);
+}
+
+:root[data-theme="dark"] .spinnerIcon {
+  color: #8EA1E8;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.btnSuccessState {
+  border-color: var(--system-green) !important;
+  color: var(--system-green) !important;
+  background: rgba(52, 199, 89, 0.08) !important;
+}
+
+/* Push Icon Bar */
+.iconButtonsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--separator-subtle);
+  border-radius: 10px;
+}
+
+.iconBarLabel {
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  color: var(--label-secondary);
+}
+
+.iconBtnRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.applePushBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  color: var(--label);
+  background: var(--system-secondary-bg);
+  border: 1px solid var(--separator-subtle);
+  transition: background-color 200ms ease, 
+              border-color 200ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: var(--apple-cursor-pointer);
+  backface-visibility: hidden;
+}
+
+.applePushBtn:hover {
+  background: var(--system-tertiary-bg);
+  border-color: var(--separator);
+  transform: scale(1.06);
+}
+
+.applePushBtn:active {
+  transform: scale(0.94);
+  transition-duration: 120ms;
+}
+
+/* =========================================================================
+   SECTION 08: APPLE SNACKBARS & LIVE ACTIVITIES PREVIEW
+   ========================================================================= */
+.snackbarTriggerRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.triggerBannerBtn {
+  height: 40px;
+  border-radius: 8px;
+  font-family: var(--font-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: var(--apple-cursor-pointer);
+  transition: background-color 220ms ease, 
+              border-color 220ms ease, 
+              color 220ms ease, 
+              opacity 220ms ease, 
+              transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  backface-visibility: hidden;
+}
+
+.triggerBannerBtn:active {
+  transform: translateY(0.5px) scale(0.982);
+  box-shadow: none;
+  transition-duration: 120ms;
+}
+
+.triggerSuccess {
+  background: rgba(52, 199, 89, 0.12);
+  color: var(--system-green);
+  border: 1px solid rgba(52, 199, 89, 0.25);
+}
+
+.triggerSuccess:hover {
+  background: rgba(52, 199, 89, 0.18);
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 4px 12px rgba(52, 199, 89, 0.14);
+}
+
+.triggerAlert {
+  background: rgba(255, 59, 48, 0.12);
+  color: var(--system-red);
+  border: 1px solid rgba(255, 59, 48, 0.25);
+}
+
+.triggerAlert:hover {
+  background: rgba(255, 59, 48, 0.18);
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 4px 12px rgba(255, 59, 48, 0.14);
+}
+
+.triggerInfo {
+  background: rgba(41, 54, 125, 0.08);
+  color: var(--system-blue);
+  border: 1px solid rgba(41, 54, 125, 0.2);
+}
+
+:root[data-theme="dark"] .triggerInfo {
+  background: rgba(62, 81, 164, 0.18);
+  color: #8EA1E8;
+  border-color: rgba(62, 81, 164, 0.35);
+}
+
+.triggerInfo:hover {
+  background: rgba(41, 54, 125, 0.14);
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 4px 12px rgba(41, 54, 125, 0.14);
+}
+
+.snackbarsPreviewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+  width: 100%;
+  min-width: 0;
+}
+
+.demoBannerCard {
+  background: var(--input-bg);
+  border: 1px solid var(--separator-subtle);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  cursor: var(--apple-cursor-pointer);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 220ms ease, 
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  backface-visibility: hidden;
+}
+
+.snackbarBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.demoBannerCard .snackbarTitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demoBannerCard:hover {
+  transform: translateY(-2px) scale(1.01);
+  border-color: var(--system-blue);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.demoBannerCard:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 120ms;
+}
+
+.demoTimestamp {
+  font-family: var(--font-secondary);
+  font-size: 10.5px;
+  color: var(--label-tertiary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   SECTION 09: APPLE LONG-PRESS TO DELETE SYSTEM
+   ========================================================================= */
+.longPressBtnWrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.longPressIconWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.longPressActive {
+  transform: scale(0.97) !important;
+  cursor: var(--apple-cursor-pointer) !important;
+  transition-duration: 80ms !important;
+}
+
+.longPressFillLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: rgba(255, 59, 48, 0.22);
+  pointer-events: none;
+  z-index: 1;
+}
+
+:root[data-theme="dark"] .longPressFillLayer {
+  background: rgba(255, 69, 58, 0.32);
+}
+
+.longPressContentWrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================================================
+   TACTILE APPLE LABEL SLIDE & MORPH ANIMATION (Primary <-> Hold {n}s)
+   ========================================================================= */
+.animatedLabelLayer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.animatedLabelPrimary {
+  transform: translateY(0);
+  opacity: 1;
+  filter: blur(0px);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 220ms ease,
+              filter 220ms ease;
+  pointer-events: auto;
+}
+
+.animatedLabelPrimaryExit {
+  transform: translateY(-110%);
+  opacity: 0;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.animatedLabelHold {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, calc(-50% + 14px));
+  opacity: 0;
+  filter: blur(2px);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 220ms ease,
+              filter 220ms ease;
+  pointer-events: none;
+}
+
+.animatedLabelHoldEnter {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  filter: blur(0px);
+  pointer-events: auto;
+}
+
+.animatedTextWrapper {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-items: center;
+  position: relative;
+  overflow: hidden;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+.animatedTextPrimary {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transform: translateY(0);
+  opacity: 1;
+  filter: blur(0px);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 220ms ease,
+              filter 220ms ease;
+  pointer-events: auto;
+}
+
+.animatedTextPrimaryExit {
+  transform: translateY(-110%);
+  opacity: 0;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.animatedTextHold {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transform: translateY(110%);
+  opacity: 0;
+  filter: blur(2px);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 220ms ease,
+              filter 220ms ease;
+  pointer-events: none;
+}
+
+.animatedTextHoldEnter {
+  transform: translateY(0);
+  opacity: 1;
+  filter: blur(0px);
+  pointer-events: auto;
+}
+
+.longPressCircularRing {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.longPressRingBg {
+  stroke: rgba(255, 59, 48, 0.2);
+}
+
+.longPressRingFill {
+  stroke: var(--system-red);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 40ms linear;
+}
+
+.longPressHintTooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1C1C1E;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  animation: hintPop 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 50;
+}
+
+
+.longPressHoverHint {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1C1C1E;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: var(--font-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px) scale(0.94);
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  z-index: 50;
+}
+
+.longPressHoverHintVisible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+@keyframes hintPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 4px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* =========================================================================
+   SECTION 10: AOS CONFIRMATION MODAL SYSTEM
+   ========================================================================= */
+.macModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: macBackdropFadeIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.macModalBackdropClosing {
+  animation: macBackdropFadeOut 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes macBackdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes macBackdropFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.macWindow {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22), 0 4px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform-origin: center center;
+  opacity: 1;
+  backface-visibility: hidden;
+  transition: max-width 320ms var(--apple-ease);
+  will-change: transform, opacity;
+}
+
+:root[data-theme="dark"] .macWindow {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.macWindowMaximized {
+  max-width: 680px;
+}
+
+/* AOS Window Zoom-In Animation */
+.macWindowOpen {
+  animation: macWindowZoomIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes macWindowZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.018);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* AOS Window Zoom-Out Dismiss Animation */
+.macWindowClosing {
+  animation: macWindowZoomOut 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes macWindowZoomOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+/* Modal In-Flight State for Mathematical Mesh Warping */
+.macWindowGenieFlight {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* AOS Titlebar */
+.macTitlebar {
+  height: 38px;
+  background: var(--system-secondary-bg);
+  border-bottom: 1px solid var(--separator-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  user-select: none;
+}
+
+:root[data-theme="dark"] .macTitlebar {
+  background: #25252A;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.trafficLightsGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 62px;
+  padding: 4px 0;
+}
+
+.trafficLightBtn {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  min-height: 14px;
+  max-width: 14px;
+  max-height: 14px;
+  border-radius: 50%;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: var(--apple-cursor-pointer);
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 0 !important;
+  font-size: 0 !important;
+  transition: transform 140ms ease;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.trafficLightBtn:hover {
+  transform: scale(1.08);
+}
+
+.trafficLightBtn:active {
+  transform: scale(0.92);
+  cursor: var(--apple-cursor-pointer);
+}
+
+.trafficGlyph {
+  width: 14px;
+  height: 14px;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.trafficLightsGroup:hover .trafficGlyph,
+.trafficGlyphVisible {
+  opacity: 1 !important;
+}
+
+.trafficClose {
+  background: #FF5F56;
+  box-shadow: inset 0 0 0 0.5px #E0443E, inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.trafficMinimize {
+  background: #FFBD2E;
+  box-shadow: inset 0 0 0 0.5px #DEA123, inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.trafficMaximize {
+  background: #27C93F;
+  box-shadow: inset 0 0 0 0.5px #1AAB29, inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme="dark"] .trafficClose {
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.15), inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme="dark"] .trafficMinimize {
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.15), inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme="dark"] .trafficMaximize {
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.15), inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.macWindowTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label);
+}
+
+.macTitleProxyIcon {
+  color: var(--system-red);
+}
+
+.macTitleSpacer {
+  width: 60px;
+}
+
+/* Modal Body */
+.macWindowBody {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.macModalEmblemWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.macDestructiveSquircle {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(255, 59, 48, 0.12);
+  color: var(--system-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:root[data-theme="dark"] .macDestructiveSquircle {
+  background: rgba(255, 69, 58, 0.18);
+  color: #FF453A;
+}
+
+.macModalTextCol {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.macModalHeading {
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--label);
+  letter-spacing: -0.015em;
+}
+
+.macModalDescription {
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--label-secondary);
+}
+
+.macModalDetailsBox {
+  background: var(--input-bg);
+  border: 1px solid var(--separator-subtle);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.macDetailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.macDetailKey {
+  font-family: var(--font-secondary);
+  color: var(--label-secondary);
+  font-weight: 500;
+}
+
+.macDetailVal {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  color: var(--label);
+}
+
+.macModalBtnRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.macSecondaryBtn {
+  height: 44px;
+  border-radius: 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--separator);
+  color: var(--label);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: var(--apple-cursor-pointer);
+  transition: background-color 180ms var(--apple-ease), border-color 180ms var(--apple-ease), transform 220ms var(--apple-ease);
+}
+
+.macSecondaryBtn:hover {
+  background: var(--system-secondary-bg);
+  border-color: var(--label-secondary);
+  transform: translateY(-1px) scale(1.01);
+}
+
+.macSecondaryBtn:active {
+  transform: translateY(0.5px) scale(0.985);
+  cursor: var(--apple-cursor-pointer);
+}
+
+.macDestructiveActionBtn {
+  height: 44px;
+  border-radius: 10px;
+  background: var(--system-red);
+  border: none;
+  color: #FFFFFF;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: var(--apple-cursor-pointer);
+  transition: background-color 180ms var(--apple-ease), transform 220ms var(--apple-ease);
+}
+
+.macDestructiveActionBtn:hover {
+  background: #E0352B;
+  transform: translateY(-1px) scale(1.01);
+}
+
+.macDestructiveActionBtn:active {
+  transform: translateY(0.5px) scale(0.985);
+  cursor: var(--apple-cursor-pointer);
+}
+
+/* =========================================================================
+   SECTION 11: MINIMIZED DOCK & EXPOSÃ‰ SYSTEM (Bottom-Right Corner)
+   ========================================================================= */
+.minimizedDockContainer {
+  position: fixed;
+  bottom: 24px;
+  right: 28px;
+  z-index: 1500;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Single Minimized Window Tile */
+.singleMinimizedTile {
+  width: 170px;
+  height: 64px;
+  background: rgba(28, 28, 30, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  cursor: var(--apple-cursor-pointer);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms ease, border-color 200ms ease;
+  overflow: hidden;
+}
+
+:root[data-theme="light"] .singleMinimizedTile {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+}
+
+.singleMinimizedTile:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  border-color: var(--system-blue);
+}
+
+:root[data-theme="light"] .singleMinimizedTile:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.singleMinimizedTile:active {
+  transform: translateY(-1px) scale(0.98);
+  cursor: var(--apple-cursor-pointer);
+}
+
+.miniTitlebar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.miniDotRed {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF5F56;
+}
+
+.miniDotYellow {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FFBD2E;
+}
+
+.miniDotGreen {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #27C93F;
+}
+
+.miniContent {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.miniIcon {
+  color: var(--system-red);
+  flex-shrink: 0;
+}
+
+.miniTitleText {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.miniRestorePill {
+  font-family: var(--font-secondary);
+  font-size: 9.5px;
+  color: var(--label-secondary);
+  margin-top: auto;
+}
+
+/* Multiple Minimized Modals: 3D Stack Deck */
+.stackedDeckWrap {
+  position: relative;
+}
+
+.stackedDeckBtn {
+  position: relative;
+  width: 175px;
+  height: 68px;
+  background: transparent;
+  border: none;
+  cursor: var(--apple-cursor-pointer);
+  padding: 0;
+}
+
+.deckLayer {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms ease;
+}
+
+.deckLayer3 {
+  background: rgba(28, 28, 30, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transform: translate(6px, -10px) rotate(4deg);
+}
+
+.deckLayer2 {
+  background: rgba(28, 28, 30, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transform: translate(3px, -5px) rotate(2deg);
+}
+
+.deckLayer1 {
+  background: rgba(28, 28, 30, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+:root[data-theme="light"] .deckLayer3 {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+:root[data-theme="light"] .deckLayer2 {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+:root[data-theme="light"] .deckLayer1 {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+}
+
+.stackedDeckBtn:hover .deckLayer3 {
+  transform: translate(10px, -16px) rotate(7deg);
+}
+
+.stackedDeckBtn:hover .deckLayer2 {
+  transform: translate(5px, -8px) rotate(3.5deg);
+}
+
+.stackedDeckBtn:hover .deckLayer1 {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+}
+
+:root[data-theme="light"] .stackedDeckBtn:hover .deckLayer1 {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.stackedDeckBtn:active .deckLayer1 {
+  transform: scale(0.98);
+  cursor: var(--apple-cursor-pointer);
+}
+
+/* Authentic iOS & AOS Notification Count Badge */
+.stackCountBadge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  z-index: 10;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--system-red);
+  color: #FFFFFF;
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  border: 2px solid var(--card-bg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16), 0 0.5px 1px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+/* =========================================================================
+   AOS VERTICAL SCROLLABLE & SEARCHABLE DOCK STACK TRAY (ON HOVER / PIN)
+   ========================================================================= */
+.stackTrayBridge {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  padding-bottom: 12px;
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.97);
+  transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity 180ms var(--apple-ease),
+              transform 220ms var(--apple-ease),
+              visibility 0s linear 180ms;
+}
+
+.stackedDeckWrap:hover .stackTrayBridge,
+.stackedDeckWrap:focus-within .stackTrayBridge,
+.stackedDeckPinned .stackTrayBridge {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  transition: opacity 180ms var(--apple-ease),
+              transform 220ms var(--apple-ease),
+              visibility 0s linear 0s;
+}
+
+.stackTray {
+  width: 268px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14), 0 0 1px 1px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .stackTray {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.stackTrayTop {
+  padding: 10px 10px 8px;
+  background: var(--system-secondary-bg);
+  border-bottom: 1px solid var(--separator-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stackTrayHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.stackTrayCount {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--label-secondary);
+}
+
+.stackTrayRestoreAll {
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--system-blue);
+  background: transparent;
+  border: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: var(--apple-cursor-pointer);
+  transition: background-color 140ms ease;
+}
+
+.stackTrayRestoreAll:hover {
+  background: rgba(41, 54, 125, 0.1);
+}
+
+:root[data-theme="dark"] .stackTrayRestoreAll {
+  color: #8EA1E8;
+}
+
+:root[data-theme="dark"] .stackTrayRestoreAll:hover {
+  background: rgba(142, 161, 232, 0.16);
+}
+
+.stackSearchBox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--input-bg);
+  border: 1px solid var(--separator-subtle);
+  border-radius: 8px;
+  padding: 5px 8px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.stackSearchBox:focus-within {
+  border-color: var(--system-blue);
+  box-shadow: var(--focus-ring);
+}
+
+.stackSearchIcon {
+  color: var(--label-tertiary);
+  flex-shrink: 0;
+}
+
+.stackSearchInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  color: var(--label);
+}
+
+.stackSearchInput::placeholder {
+  color: var(--label-tertiary);
+}
+
+.stackSearchClear {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(120, 120, 128, 0.16);
+  color: var(--label-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: var(--apple-cursor-pointer);
+  flex-shrink: 0;
+}
+
+.stackTrayScroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  max-height: min(360px, calc(100vh - 230px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 128, 0.32) transparent;
+}
+
+.stackTrayScroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.stackTrayScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.stackTrayScroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.32);
+  border-radius: 9999px;
+}
+
+.stackTrayEmpty {
+  padding: 20px 10px;
+  text-align: center;
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  color: var(--label-secondary);
+}
+
+.stackMiniCard {
+  background: var(--input-bg);
+  border: 1px solid var(--separator-subtle);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: var(--apple-cursor-pointer);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  flex-shrink: 0;
+  transition: transform 160ms var(--apple-ease),
+              box-shadow 180ms var(--apple-ease),
+              border-color 180ms var(--apple-ease),
+              background-color 180ms var(--apple-ease);
+}
+
+.stackMiniCard:hover {
+  border-color: var(--separator);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.stackMiniCard:focus-visible {
+  border-color: var(--system-blue);
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+.stackMiniCard:active {
+  transform: scale(0.985);
+  transition-duration: 120ms;
+}
+
+:root[data-theme="dark"] .stackMiniCard:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+}
+
+.stackMiniTitlebar {
+  background: var(--system-secondary-bg);
+  padding: 6px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-bottom: 1px solid var(--separator-subtle);
+}
+
+.stackMiniTitle {
+  font-family: var(--font-primary);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.stackMiniTitleLockup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.stackMiniCloseBtn {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--label-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: var(--apple-cursor-pointer);
+  flex-shrink: 0;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.stackMiniCloseBtn:hover {
+  color: var(--system-red);
+  background: rgba(255, 59, 48, 0.12);
+}
+
+.stackMiniModalBody {
+  padding: 11px 11px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.stackMiniEmblem {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 59, 48, 0.12);
+  color: var(--system-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stackMiniHeadline {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--label);
+  line-height: 1.25;
+}
+
+.stackMiniMessage {
+  font-family: var(--font-secondary);
+  font-size: 9.5px;
+  color: var(--label-secondary);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.stackMiniDetailsBox {
+  width: 100%;
+  background: var(--system-secondary-bg);
+  border: 1px solid var(--separator-subtle);
+  border-radius: 7px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.stackMiniDetailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 9px;
+}
+
+.stackMiniDetailKey {
+  font-family: var(--font-secondary);
+  color: var(--label-secondary);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.stackMiniDetailVal {
+  font-family: var(--font-primary);
+  color: var(--label);
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stackMiniBtnRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 2px;
+  pointer-events: none;
+}
+
+.stackMiniBtnGhost,
+.stackMiniBtnDanger {
+  height: 22px;
+  border-radius: 6px;
+  font-family: var(--font-primary);
+  font-size: 9.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stackMiniBtnGhost {
+  background: var(--system-secondary-bg);
+  color: var(--label);
+  border: 1px solid var(--separator-subtle);
+}
+
+.stackMiniBtnDanger {
+  background: var(--system-red);
+  color: #FFFFFF;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .inputsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .snackbarTriggerRow {
+    grid-template-columns: 1fr;
+  }
+
+  .snackbarsPreviewGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .main {
+    padding: 20px 14px 40px;
+  }
+
+  .card {
+    padding: 16px 14px;
+    border-radius: 14px;
+  }
+
+  .imageSelectorBox {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btnRowDual {
+    grid-template-columns: 1fr;
+  }
+}

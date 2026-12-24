@@ -1,0 +1,37 @@
+{
+  "name": "warehouse-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise Warehouse Management System built with Next.js App Router, MongoDB, Mongoose, and Apple HIG UI Kit",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "seed": "node scripts/seed.mjs",
+    "seed:reset": "node scripts/seed.mjs --reset",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^4.1.3",
+    "@tanstack/react-table": "^8.21.2",
+    "bcryptjs": "^3.0.2",
+    "date-fns": "^4.1.0",
+    "dotenv": "^16.4.7",
+    "jose": "^6.0.11",
+    "lucide-react": "^0.511.0",
+    "mongoose": "^8.15.0",
+    "next": "15.3.3",
+    "nodemailer": "^6.10.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-hook-form": "^7.56.4",
+    "recharts": "^2.15.3",
+    "xlsx": "^0.18.5",
+    "zod": "^3.25.28"
+  },
+  "devDependencies": {
+    "eslint": "^9",
+    "eslint-config-next": "15.3.3"
+  }
+}

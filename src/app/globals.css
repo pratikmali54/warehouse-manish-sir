@@ -1,0 +1,385 @@
+/* Apple Human Interface Guidelines (HIG) Official Design System */
+
+:root {
+  /* Strict Typography Standards: Primary: Montserrat | Secondary: Poppins (No other fonts) */
+  --font-primary: var(--font-primary, 'Montserrat', sans-serif);
+  --font-secondary: var(--font-secondary, 'Poppins', sans-serif);
+  --font-system: var(--font-primary);
+  --font-mono: var(--font-primary);
+
+  /* Apple Light Mode - Official System Palette */
+  --system-bg: #FFFFFF;
+  --system-secondary-bg: #F5F5F7;
+  --system-tertiary-bg: #E5E5EA;
+
+  --label: #1D1D1F;
+  --label-secondary: #86868B;
+  --label-tertiary: #A1A1A6;
+
+  --separator: #D2D2D7;
+  --separator-subtle: #E5E5EA;
+
+  --input-bg: #FFFFFF;
+  --input-border: #86868B;
+  --input-border-focus: #29367D;
+
+  /* Primary Brand Color: Deep Navy (#29367D) - Sole Brand Color, No Secondary */
+  --system-blue: #29367D;
+  --system-blue-hover: #334399;
+  --system-blue-active: #1F2960;
+
+  --system-green: #34C759;
+  --system-red: #FF3B30;
+
+  --focus-ring: 0 0 0 3.5px rgba(41, 54, 125, 0.22);
+  
+  --radius-card: 20px;
+  --radius-button: 9999px;
+  --radius-input: 12px;
+  --radius-pill: 9999px;
+
+  --card-bg: #FFFFFF;
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: 260ms var(--apple-ease);
+
+  /* Official macOS & Windows Kit Cursors (https://www.figma.com/design/xwwWCOT9eG4nivMlIfboJq/🐭-Cursors-MacOS---Windows-Kit--Community-) */
+  --apple-cursor-default: url('/cursors/apple-default.svg') 0 0, default;
+  --apple-cursor-pointer: url('/cursors/apple-pointer.svg') 5 1, pointer;
+  --apple-cursor-pointer-active: url('/cursors/apple-pointer.svg') 5 1, pointer;
+  --apple-cursor-text: url('/cursors/apple-text.svg') 5 9, text;
+  --apple-cursor-vertical-text: url('/cursors/apple-vertical-text.svg') 9 5, vertical-text;
+  --apple-cursor-grab: url('/cursors/apple-grab.svg') 8 8, grab;
+  --apple-cursor-grabbing: url('/cursors/apple-grabbing.svg') 7 6, grabbing;
+  --apple-cursor-not-allowed: url('/cursors/apple-not-allowed.svg') 0 0, not-allowed;
+  --apple-cursor-crosshair: url('/cursors/apple-crosshair.svg') 7 7, crosshair;
+  --apple-cursor-zoom-in: url('/cursors/apple-zoom-in.svg') 6 6, zoom-in;
+  --apple-cursor-zoom-out: url('/cursors/apple-zoom-out.svg') 6 6, zoom-out;
+  --apple-cursor-move: url('/cursors/apple-move.svg') 8 8, move;
+  --apple-cursor-col-resize: url('/cursors/apple-col-resize.svg') 8 6, col-resize;
+  --apple-cursor-row-resize: url('/cursors/apple-row-resize.svg') 6 8, row-resize;
+  --apple-cursor-nesw-resize: url('/cursors/apple-nesw-resize.svg') 7 7, nesw-resize;
+  --apple-cursor-nwse-resize: url('/cursors/apple-nwse-resize.svg') 7 7, nwse-resize;
+  --apple-cursor-copy: url('/cursors/apple-copy.svg') 0 0, copy;
+  --apple-cursor-help: url('/cursors/apple-help.svg') 0 0, help;
+  --apple-cursor-loading: url('/cursors/apple-loading.svg') 0 0, progress;
+  --apple-cursor-wait: url('/cursors/apple-wait.svg') 10 10, wait;
+}
+
+/* Apple Dark Mode - Official iOS System Palette (Official System Grays, NEVER Pure #000000) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* Base Canvas Background: Neutral System Black (7% lightness, never pure #000000) */
+    --system-bg: #121214;
+    --system-secondary-bg: #1C1C1E; /* Apple systemGray6 */
+    --system-tertiary-bg: #2C2C2E;  /* Apple systemGray5 */
+
+    /* Apple iOS Standard Dark Mode Labels */
+    --label: #FFFFFF;
+    --label-secondary: #8E8E93;     /* Apple systemGray */
+    --label-tertiary: #636366;      /* Apple systemGray2 */
+
+    /* Apple iOS Standard Dark Mode Separators */
+    --separator: #38383A;           /* Apple opaqueSeparator */
+    --separator-subtle: rgba(255, 255, 255, 0.08);
+
+    /* Inset Grouped Fields Container (Elevated Well inside Card) */
+    --input-bg: #2C2C2E;            /* Apple systemGray5 */
+    --input-border: #38383A;        /* Apple opaqueSeparator */
+    --input-border-focus: #4F64BF;
+
+    /* Primary Brand Color in Dark Mode (High-contrast tint of #29367D) */
+    --system-blue: #3E51A4;
+    --system-blue-hover: #4F64BF;
+    --system-blue-active: #29367D;
+
+    --system-green: #30D158;
+    --system-red: #FF453A;
+
+    --focus-ring: 0 0 0 3.5px rgba(79, 100, 191, 0.35);
+
+    /* Card Elevation (Apple systemGray6 / secondarySystemBackground) */
+    --card-bg: #1C1C1E;
+    --card-border: rgba(255, 255, 255, 0.12);
+    --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+}
+
+:root[data-theme="dark"] {
+  /* Base Canvas Background: Neutral System Black (7% lightness, never pure #000000) */
+  --system-bg: #121214;
+  --system-secondary-bg: #1C1C1E; /* Apple systemGray6 */
+  --system-tertiary-bg: #2C2C2E;  /* Apple systemGray5 */
+
+  /* Apple iOS Standard Dark Mode Labels */
+  --label: #FFFFFF;
+  --label-secondary: #8E8E93;     /* Apple systemGray */
+  --label-tertiary: #636366;      /* Apple systemGray2 */
+
+  /* Apple iOS Standard Dark Mode Separators */
+  --separator: #38383A;           /* Apple opaqueSeparator */
+  --separator-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Inset Grouped Fields Container (Elevated Well inside Card) */
+  --input-bg: #2C2C2E;            /* Apple systemGray5 */
+  --input-border: #38383A;        /* Apple opaqueSeparator */
+  --input-border-focus: #4F64BF;
+
+  /* Primary Brand Color in Dark Mode (High-contrast tint of #29367D) */
+  --system-blue: #3E51A4;
+  --system-blue-hover: #4F64BF;
+  --system-blue-active: #29367D;
+
+  --system-green: #30D158;
+  --system-red: #FF453A;
+
+  --focus-ring: 0 0 0 3.5px rgba(79, 100, 191, 0.35);
+
+  /* Card Elevation (Apple systemGray6 / secondarySystemBackground) */
+  --card-bg: #1C1C1E;
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme="light"] {
+  --system-bg: #FFFFFF;
+  --system-secondary-bg: #F5F5F7;
+  --system-tertiary-bg: #E5E5EA;
+
+  --label: #1D1D1F;
+  --label-secondary: #86868B;
+  --label-tertiary: #A1A1A6;
+
+  --separator: #D2D2D7;
+  --separator-subtle: #E5E5EA;
+
+  --input-bg: #FFFFFF;
+  --input-border: #86868B;
+  --input-border-focus: #29367D;
+
+  /* Primary Brand Color: Deep Navy (#29367D) - Sole Brand Color */
+  --system-blue: #29367D;
+  --system-blue-hover: #334399;
+  --system-blue-active: #1F2960;
+
+  --system-green: #34C759;
+  --system-red: #FF3B30;
+
+  --focus-ring: 0 0 0 3.5px rgba(41, 54, 125, 0.22);
+
+  --card-bg: #FFFFFF;
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+html, body {
+  min-height: 100vh;
+  width: 100%;
+  font-family: var(--font-system);
+  background-color: var(--system-bg);
+  color: var(--label);
+  line-height: 1.47059;
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  overflow-x: clip;
+  cursor: var(--apple-cursor-default);
+}
+
+html {
+  cursor: var(--apple-cursor-default);
+}
+
+button,
+[role="button"],
+select,
+summary,
+input[type="checkbox"],
+input[type="radio"],
+input[type="button"],
+input[type="submit"],
+label[for],
+.clickable {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  color: inherit;
+  cursor: var(--apple-cursor-pointer);
+  outline: none;
+  touch-action: manipulation;
+}
+
+/* Clickable Elements & Buttons stay Pointer on active (never grab/fist) */
+button:active:not(:disabled),
+[role="button"]:active:not([aria-disabled="true"]),
+.clickable:active,
+a:active {
+  cursor: var(--apple-cursor-pointer);
+}
+
+/* Hyperlinks -> Pointing Hand */
+a,
+a *,
+[role="link"] {
+  cursor: var(--apple-cursor-pointer);
+}
+
+a {
+  color: var(--system-blue);
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+/* Text Inputs, Textareas, Contenteditable -> Authentic Vertical I-Beam */
+input,
+textarea,
+[contenteditable="true"] {
+  font-family: inherit;
+  outline: none;
+  border: none;
+  background: transparent;
+  cursor: var(--apple-cursor-text);
+}
+
+/* Vertical Text -> Horizontal I-Beam */
+[style*="vertical-rl"],
+.verticalText {
+  cursor: var(--apple-cursor-vertical-text);
+}
+
+/* Drag and Drop -> Grab Cursor (Strictly ONLY on objects that can actually be grabbed or dragged) */
+[draggable="true"],
+.grabbable,
+[data-grabbable="true"],
+.dragHandle {
+  cursor: var(--apple-cursor-grab);
+}
+
+[draggable="true"]:active,
+.grabbable:active,
+[data-grabbable="true"]:active,
+.dragHandle:active {
+  cursor: var(--apple-cursor-grabbing);
+}
+
+/* Disabled Controls (excluding active loading / progress states) -> Operation Not Allowed */
+:disabled:not([data-loading="true"]):not([aria-busy="true"]):not(.loading):not(.isLoading),
+button:disabled:not([data-loading="true"]):not([aria-busy="true"]):not(.loading):not(.isLoading),
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled="true"],
+.disabled {
+  cursor: var(--apple-cursor-not-allowed) !important;
+}
+
+/* Loading / Async Pending States -> Authentic Apple Loading Spinner Cursor */
+[data-loading="true"],
+[aria-busy="true"],
+.loading,
+.isLoading,
+button[data-loading="true"],
+button[aria-busy="true"] {
+  cursor: var(--apple-cursor-loading) !important;
+}
+
+/* Official Apple Theme-Aware Overlay Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 9999px;
+  transition: background-color 200ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.36);
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.42);
+}
+
+:root[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.36);
+}
+
+/* Standard modern CSS scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 128, 0.25) transparent;
+}
+
+/* AOS 60fps Spinning Beachball Wait Cursor Overlay */
+html.aos-wait-cursor-active,
+html.aos-wait-cursor-active * {
+  cursor: none !important;
+}
+
+.aos-wait-cursor-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 999999;
+  will-change: transform, opacity;
+  transition: opacity 90ms ease-out;
+  filter: drop-shadow(0 0.5px 1px rgba(0, 0, 0, 0.12));
+}
+
+.aos-wait-cursor-svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.aos-wait-cursor-wheel {
+  transform-box: view-box;
+  transform-origin: 10px 10px;
+  animation: aosBeachballSpin 0.8s linear infinite;
+}
+
+@keyframes aosBeachballSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+

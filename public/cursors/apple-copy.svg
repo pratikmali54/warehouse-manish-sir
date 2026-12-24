@@ -1,0 +1,24 @@
+<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Action Badge: + -->
+  <g transform="translate(8, 8)">
+    
+<path d="M0 9C0 13.97 4.03 18 9 18C13.97 18 18 13.97 18 9C18 4.029 13.97 0 9 0C4.03 0 0 4.029 0 9Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_3_3328)"/>
+<path d="M10 8V5C10 4.448 9.552 4 9 4C8.448 4 8 4.448 8 5V8H5C4.448 8 4 8.448 4 9C4 9.552 4.448 10 5 10H8V13C8 13.552 8.448 14 9 14C9.552 14 10 13.552 10 13V10H13C13.552 10 14 9.552 14 9C14 8.448 13.552 8 13 8H10Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+<defs>
+<linearGradient id="paint0_linear_3_3328" x1="9" y1="0" x2="9" y2="18" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5CD331"/>
+<stop offset="1" stop-color="#078C04"/>
+</linearGradient>
+</defs>
+
+
+  </g>
+  <!-- Foreground Pointer Arrow -->
+  <g>
+    
+<path d="M0 16V0L11.6 11.6081H4.55353L4.40242 11.732L0 16Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+<path d="M1 2.29999V13.5L3.969 10.6309L4.129 10.4918L9.165 10.5L1 2.29999Z" fill-rule="evenodd" clip-rule="evenodd" fill="#202125"/>
+
+
+  </g>
+</svg>

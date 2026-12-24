@@ -1,0 +1,1118 @@
+﻿/* =========================================================================
+   APPLE HIG INTERACTIVE CHARTS & GRAPHS DESIGN SYSTEM
+   Strict adherence to Apple Human Interface Guidelines
+   Primary Brand: Deep Navy (#29367D / #3E51A4)
+   iOS System Accents: Green (#34C759), Amber (#FF9F0A), Purple (#AF52DE), Cyan (#5AC8FA)
+   ========================================================================= */
+
+.chartsSectionGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.chartCard {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  position: relative;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+:root[data-theme="dark"] .chartCard {
+  box-shadow: var(--card-shadow);
+}
+
+.chartCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.chartTitleCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chartBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chartBadge {
+  font-family: var(--font-primary);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--system-blue);
+  background: rgba(41, 54, 125, 0.08);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(41, 54, 125, 0.18);
+}
+
+:root[data-theme="dark"] .chartBadge {
+  background: rgba(79, 100, 191, 0.16);
+  border-color: rgba(79, 100, 191, 0.32);
+}
+
+.chartTitle {
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--label);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.chartSubtitle {
+  font-family: var(--font-secondary);
+  font-size: 12.5px;
+  color: var(--label-secondary);
+  margin: 0;
+}
+
+.chartActionsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Apple Authentic Sliding Glider Pill Control */
+.slidingTabsTrack {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1px solid var(--separator-subtle);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  isolation: isolate;
+}
+
+.slidingTabsGlider {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--system-blue);
+  box-shadow: 0 2px 8px rgba(41, 54, 125, 0.28);
+  transition: left 280ms cubic-bezier(0.16, 1, 0.3, 1), width 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+:root[data-theme="dark"] .slidingTabsGlider {
+  background: var(--system-blue);
+  box-shadow: 0 2px 10px rgba(79, 100, 191, 0.4);
+}
+
+.slidingTabBtn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  font-family: var(--font-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  background: transparent;
+  border: none;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  cursor: var(--apple-cursor-pointer);
+  transition: color 200ms ease, transform 180ms var(--apple-ease);
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.slidingTabBtn:hover {
+  color: var(--label);
+}
+
+.slidingTabBtnActive {
+  color: #FFFFFF !important;
+}
+
+/* Apple Segmented Pill Control (Legacy Fallback) */
+.segmentedPillGroup {
+  display: inline-flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1px solid var(--separator-subtle);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  gap: 2px;
+}
+
+.pillBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  font-family: var(--font-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  background: transparent;
+  border: none;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  cursor: var(--apple-cursor-pointer);
+  transition: all 180ms var(--apple-ease);
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pillBtn:hover {
+  color: var(--label);
+}
+
+.pillBtnActive {
+  background: var(--system-blue);
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(41, 54, 125, 0.25);
+}
+
+:root[data-theme="dark"] .pillBtnActive {
+  background: var(--system-blue);
+  box-shadow: 0 2px 8px rgba(79, 100, 191, 0.35);
+}
+
+/* Two-column responsive chart subgrid */
+.twoColChartsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 980px) {
+  .twoColChartsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Single-surface chart plot area (no nested bordered box inside card) */
+.chartCanvasWell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  min-width: 0;
+  position: relative;
+  overflow: visible;
+}
+
+:root[data-theme="dark"] .chartCanvasWell {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* Chart Canvas Container */
+.chartSvgWrap {
+  width: 100%;
+  position: relative;
+  user-select: none;
+  touch-action: none;
+}
+
+.chartSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* Floating Apple HUD Glass Tooltip */
+.chartTooltipPopover {
+  position: absolute;
+  pointer-events: none;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
+  font-family: var(--font-primary);
+  transform: translate(-50%, -120%);
+  white-space: nowrap;
+  z-index: 20;
+  transition: transform 80ms ease-out, opacity 120ms ease;
+  min-width: 110px;
+}
+
+.tooltipHeader {
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--font-secondary);
+  color: var(--label-secondary);
+  margin-bottom: 4px;
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--label);
+}
+
+.tooltipDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tooltipValue {
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.tooltipDelta {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.tooltipDeltaPositive {
+  color: #34C759;
+  background: rgba(52, 199, 89, 0.12);
+}
+
+.tooltipDeltaNegative {
+  color: #FF3B30;
+  background: rgba(255, 59, 48, 0.12);
+}
+
+/* Legend items */
+.legendRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label-secondary);
+  cursor: var(--apple-cursor-pointer);
+  transition: opacity 160ms ease, color 160ms ease;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.legendItem:hover {
+  color: var(--label);
+  background: var(--system-secondary-bg);
+}
+
+.legendItemMuted {
+  opacity: 0.35;
+}
+
+.legendSwatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2.5px;
+  flex-shrink: 0;
+}
+
+/* Donut Chart Layout */
+.donutLayoutRow {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  flex: 1;
+  padding: 2px 0;
+}
+
+@container (max-width: 440px) {
+  .donutLayoutRow {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .donutLayoutRow {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+}
+
+.donutSvgContainer {
+  position: relative;
+  width: 172px;
+  height: 172px;
+  flex-shrink: 0;
+}
+
+.donutCenterLabel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  width: 96px;
+}
+
+.donutCenterValue {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--label);
+  line-height: 1.1;
+  font-feature-settings: 'tnum';
+}
+
+.donutCenterSubtext {
+  font-family: var(--font-secondary);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--label-secondary);
+  line-height: 1.2;
+  margin-top: 2px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.donutLegendList {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.donutLegendItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 4px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--separator-subtle);
+  cursor: var(--apple-cursor-pointer);
+  transition: background-color 160ms var(--apple-ease), padding 160ms var(--apple-ease);
+}
+
+.donutLegendItem:last-child {
+  border-bottom: none;
+}
+
+.donutLegendItem:hover,
+.donutLegendItemActive {
+  background: var(--system-secondary-bg);
+  border-radius: 8px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+:root[data-theme="dark"] .donutLegendItem:hover,
+:root[data-theme="dark"] .donutLegendItemActive {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.donutLegendLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.donutLegendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.donutLegendName {
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.donutLegendRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.donutPillBadge {
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+}
+
+.donutCountText {
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  font-feature-settings: 'tnum';
+  min-width: 42px;
+  text-align: right;
+}
+
+/* Proportional Segmented Strip at Bottom */
+.donutStripTrack {
+  display: flex;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  overflow: hidden;
+  gap: 2px;
+  background: var(--system-secondary-bg);
+  margin-top: 4px;
+}
+
+.donutStripSegment {
+  height: 100%;
+  border-radius: 9999px;
+  transition: opacity 180ms ease, transform 180ms ease;
+  cursor: var(--apple-cursor-pointer);
+}
+
+/* Horizontal Bar Ranking List (AOS / iOS HIG Gauge Style) */
+.horizontalBarList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hBarRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: var(--apple-cursor-pointer);
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: background 180ms var(--apple-ease);
+}
+
+.hBarRow:hover {
+  background: rgba(120, 120, 128, 0.08);
+}
+
+:root[data-theme="dark"] .hBarRow:hover {
+  background: rgba(120, 120, 128, 0.16);
+}
+
+.hBarLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.hBarName {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  color: var(--label);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -0.01em;
+}
+
+.hBarRank {
+  font-family: var(--font-secondary);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--label-secondary);
+  background: rgba(120, 120, 128, 0.12);
+  padding: 2px 7px;
+  border-radius: 6px;
+  transition: background 180ms var(--apple-ease);
+}
+
+:root[data-theme="dark"] .hBarRank {
+  background: rgba(120, 120, 128, 0.24);
+}
+
+.hBarStat {
+  font-family: var(--font-secondary);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  white-space: nowrap;
+}
+
+.hBarStatCount {
+  font-weight: 700;
+  color: var(--label);
+}
+
+.hBarStatMax {
+  font-weight: 500;
+  color: var(--label-secondary);
+}
+
+.hBarTrackContainer {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 9px 0;
+}
+
+.hBarTrack {
+  width: 100%;
+  height: 6px;
+  background: rgba(120, 120, 128, 0.16);
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+  transition: background 180ms var(--apple-ease);
+}
+
+:root[data-theme="dark"] .hBarTrack {
+  background: rgba(120, 120, 128, 0.32);
+}
+
+.hBarRow:hover .hBarTrack {
+  background: rgba(120, 120, 128, 0.22);
+}
+
+:root[data-theme="dark"] .hBarRow:hover .hBarTrack {
+  background: rgba(120, 120, 128, 0.42);
+}
+
+.hBarFill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 480ms var(--apple-ease);
+}
+
+/* Apple HIG Wide Squircle Gauge Thumb */
+.hBarCircle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 24px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 0.5px solid rgba(0, 0, 0, 0.05);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-secondary);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  pointer-events: none;
+  z-index: 2;
+  transition: left 480ms var(--apple-ease), transform 200ms var(--apple-ease), box-shadow 200ms var(--apple-ease);
+}
+
+:root[data-theme="dark"] .hBarCircle {
+  background: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.28),
+    0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.hBarCircleHovered {
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.11),
+    0 1.5px 3px rgba(0, 0, 0, 0.06),
+    0 0 0 0.5px rgba(0, 0, 0, 0.05);
+}
+
+:root[data-theme="dark"] .hBarCircleHovered {
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.36),
+    0 2px 4px rgba(0, 0, 0, 0.22);
+}
+
+/* Heatmap Responsive Layout & Fit-Content Width (Zero Wasted Space) */
+.heatmapCard {
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-start;
+}
+
+.heatmapCanvasWell {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.heatmapContainer {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 4px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.heatmapLayoutRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+@media (max-width: 840px) {
+  .heatmapCard {
+    width: 100%;
+  }
+
+  .heatmapCanvasWell {
+    width: 100%;
+  }
+
+  .heatmapContainer {
+    width: 100%;
+  }
+
+  .heatmapLayoutRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .heatmapInspectorCard {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.heatmapMatrixCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.heatmapGrid {
+  display: grid;
+  grid-template-rows: repeat(7, 18px);
+  grid-auto-flow: column;
+  grid-auto-columns: 18px;
+  gap: 4px;
+  padding: 6px;
+}
+
+.heatmapCell {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--system-secondary-bg);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, outline 140ms ease;
+  cursor: var(--apple-cursor-pointer);
+  position: relative;
+}
+
+.heatmapCell:hover {
+  transform: scale(1.18);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 0 0 1px var(--card-bg);
+  z-index: 10;
+}
+
+.heatmapCellActive {
+  outline: 2px solid var(--system-blue);
+  outline-offset: 1px;
+  z-index: 5;
+}
+
+.heatmapCellSelected {
+  outline: 2px solid var(--system-blue);
+  outline-offset: 1.5px;
+  box-shadow: 0 0 0 3px rgba(41, 54, 125, 0.22);
+  transform: scale(1.16);
+  z-index: 12;
+}
+
+:root[data-theme="dark"] .heatmapCellSelected {
+  box-shadow: 0 0 0 3px rgba(79, 100, 191, 0.38);
+}
+
+.heatmapCellHovered {
+  outline: 1.5px dashed var(--system-blue);
+  outline-offset: 1px;
+  z-index: 8;
+}
+
+.heatmapScaleRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  color: var(--label-secondary);
+}
+
+.heatmapScaleCell {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* Compact Persistent Heatmap Telemetry Inspector Card */
+.heatmapInspectorCard {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  width: 280px;
+  max-width: 100%;
+  flex-shrink: 0;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+:root[data-theme="dark"] .heatmapInspectorCard {
+  background: var(--input-bg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.heatmapInspectorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+}
+
+.heatmapInspectorBadge {
+  font-family: var(--font-primary);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--system-blue);
+  background: rgba(41, 54, 125, 0.08);
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(41, 54, 125, 0.16);
+}
+
+:root[data-theme="dark"] .heatmapInspectorBadge {
+  background: rgba(79, 100, 191, 0.18);
+  border-color: rgba(79, 100, 191, 0.32);
+}
+
+.heatmapInspectorHint {
+  font-family: var(--font-secondary);
+  font-size: 10.5px;
+  color: var(--label-secondary);
+}
+
+/* Apple HIG Clear Action (Icon + Text only, No BG, No Border, System Red) */
+.heatmapClearBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--system-red);
+  background: transparent;
+  border: none;
+  padding: 2px 2px;
+  cursor: var(--apple-cursor-pointer);
+  transition: opacity 160ms var(--apple-ease), transform 160ms var(--apple-ease);
+  line-height: 1;
+}
+
+.heatmapClearBtn:hover {
+  opacity: 0.78;
+  transform: scale(1.03);
+}
+
+.heatmapClearBtn:active {
+  opacity: 0.6;
+  transform: scale(0.96);
+}
+
+.heatmapInspectorDay {
+  font-family: var(--font-primary);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--label);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.heatmapInspectorValueRow {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.heatmapInspectorNumber {
+  font-family: var(--font-primary);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--label);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  line-height: 1;
+}
+
+.heatmapInspectorUnit {
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--label-secondary);
+}
+
+.heatmapMeterWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 1px;
+}
+
+.heatmapMeterHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-secondary);
+  font-size: 10.5px;
+  color: var(--label-secondary);
+}
+
+.heatmapMeterTrack {
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .heatmapMeterTrack {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.heatmapMeterFill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 240ms var(--apple-ease), background 240ms ease;
+}
+
+.heatmapStatsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.heatmapStatPill {
+  background: var(--system-secondary-bg);
+  border-radius: 6px;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.heatmapStatLabel {
+  font-family: var(--font-secondary);
+  font-size: 9.5px;
+  color: var(--label-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.heatmapStatVal {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--label);
+}
+
+/* Sparklines Mini Cards Grid */
+.sparklinesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1100px) {
+  .sparklinesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sparklinesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sparkCard {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: var(--apple-cursor-pointer);
+  transition: transform 200ms var(--apple-ease), box-shadow 200ms var(--apple-ease), border-color 200ms var(--apple-ease);
+}
+
+.sparkCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-color: rgba(41, 54, 125, 0.25);
+}
+
+:root[data-theme="dark"] .sparkCard:hover {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+  border-color: rgba(79, 100, 191, 0.4);
+}
+
+.sparkHeader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.sparkTitle {
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label-secondary);
+  line-height: 1.25;
+}
+
+.sparkIcon {
+  color: var(--system-blue);
+  opacity: 0.85;
+}
+
+.sparkIconBadge {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(120, 120, 128, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:root[data-theme="dark"] .sparkIconBadge {
+  background: rgba(120, 120, 128, 0.18);
+}
+
+.sparkValueRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sparkNumber {
+  font-family: var(--font-primary);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--label);
+  letter-spacing: -0.02em;
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sparkTrend {
+  font-family: var(--font-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-left: auto;
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+}
+
+.sparkTrendUp {
+  color: #34C759;
+  background: rgba(52, 199, 89, 0.12);
+}
+
+.sparkTrendDown {
+  color: #FF3B30;
+  background: rgba(255, 59, 48, 0.12);
+}
+
+.sparkChartWrap {
+  width: 100%;
+  height: 52px;
+  margin-top: 2px;
+}

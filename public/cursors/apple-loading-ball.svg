@@ -1,0 +1,31 @@
+<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes spinBall {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .blue-ball {
+      transform-origin: 17px 17px;
+      animation: spinBall 0.8s linear infinite;
+    }
+  </style>
+  <!-- Rotating Blue Ball Badge (Layer 1) -->
+  <g class="blue-ball">
+    <animateTransform attributeName="transform" type="rotate" from="0 17 17" to="360 17 17" dur="0.8s" repeatCount="indefinite"/>
+    <g transform="translate(8, 8)">
+      
+<path d="M18 9C18 13.971 13.971 18 9 18V9H0C0 4.029 4.029 0 9 0V9H18Z" fill-rule="evenodd" clip-rule="evenodd" fill="#4CC5FA"/>
+<path d="M0 9H9V0C13.971 0 18 4.029 18 9H9V18C4.029 18 0 13.971 0 9Z" fill-rule="evenodd" clip-rule="evenodd" fill="#3482E5"/>
+
+
+    </g>
+  </g>
+  <!-- Foreground Pointer Arrow (Layer 2) -->
+  <g>
+    
+<path d="M0 16V0L11.6 11.6081H4.55353L4.40242 11.732L0 16Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+<path d="M1 2.29999V13.5L3.969 10.6309L4.129 10.4918L9.165 10.5L1 2.29999Z" fill-rule="evenodd" clip-rule="evenodd" fill="#202125"/>
+
+
+  </g>
+</svg>
